@@ -10,7 +10,7 @@ enum class Region(val label: String, val origin: String) {
     EUROPE("Europe", "https://mcp-eu.learnosity.com"),
     AUSTRALIA("Australia", "https://mcp-au.learnosity.com");
 
-    val serverUrl get() = "$origin$MCP_PATH"
+    val serverUrl get() = "$origin$MCP_PATH?src=$CLIENT_SOURCE"
 
     companion object {
         fun of(name: String?): Region = entries.firstOrNull { it.name == name } ?: US
