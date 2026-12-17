@@ -9,7 +9,9 @@ import kotlinx.coroutines.withContext
 class BuildAideStartupActivity : ProjectActivity {
     override suspend fun execute(project: Project) {
         withContext(Dispatchers.IO) {
-            service<BuildAideRegistrar>().registerOnce(project)
+            val registrar = service<BuildAideRegistrar>()
+            registrar.registerOnce(project)
+            registrar.updateServerUrls()
         }
     }
 }

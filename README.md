@@ -1,7 +1,7 @@
 # Learnosity Build Aide MCP for JetBrains IDEs
 
 A thin plugin that adds the remote, authless Build Aide server
-(`https://mcp.learnosity.com/build/build-aide` by default) to JetBrains AI Assistant and Junie. It
+(`https://mcp.learnosity.com/build/build-aide?src=jetbrains` by default) to JetBrains AI Assistant and Junie. It
 bundles no server code. The Marketplace listing, legal notice included, is the `<description>` in
 `src/main/resources/META-INF/plugin.xml`.
 

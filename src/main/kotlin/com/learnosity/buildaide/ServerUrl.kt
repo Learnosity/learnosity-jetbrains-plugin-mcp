@@ -3,6 +3,7 @@ package com.learnosity.buildaide
 import java.net.URI
 
 const val MCP_PATH = "/build/build-aide"
+const val CLIENT_SOURCE = "jetbrains"
 
 /** Whether [value] is a Build Aide MCP URL on any region. */
 fun isServerUrl(value: String?): Boolean {

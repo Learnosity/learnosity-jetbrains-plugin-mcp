@@ -7,10 +7,10 @@ import kotlin.test.assertTrue
 
 class ServerUrlTest {
     @Test
-    fun `each region has its own URL, with no parameters`() {
-        assertEquals("https://mcp.learnosity.com/build/build-aide", Region.US.serverUrl)
-        assertEquals("https://mcp-eu.learnosity.com/build/build-aide", Region.EUROPE.serverUrl)
-        assertEquals("https://mcp-au.learnosity.com/build/build-aide", Region.AUSTRALIA.serverUrl)
+    fun `each region has its own URL, tagged with the client source`() {
+        assertEquals("https://mcp.learnosity.com/build/build-aide?src=jetbrains", Region.US.serverUrl)
+        assertEquals("https://mcp-eu.learnosity.com/build/build-aide?src=jetbrains", Region.EUROPE.serverUrl)
+        assertEquals("https://mcp-au.learnosity.com/build/build-aide?src=jetbrains", Region.AUSTRALIA.serverUrl)
     }
 
     @Test
@@ -24,6 +24,12 @@ class ServerUrlTest {
     @Test
     fun `recognises a Build Aide URL on any region`() {
         Region.entries.forEach { assertTrue(isServerUrl(it.serverUrl), it.serverUrl) }
+    }
+
+    @Test
+    fun `recognises a Build Aide URL with or without a source`() {
+        assertTrue(isServerUrl("https://mcp.learnosity.com/build/build-aide"))
+        assertTrue(isServerUrl("https://mcp.learnosity.com/build/build-aide?src=jetbrains"))
     }
 
     @Test
