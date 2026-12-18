@@ -1,7 +1,7 @@
 # Learnosity Build Aide MCP for JetBrains IDEs
 
 A thin plugin that adds the remote, authless Build Aide server
-(`https://mcp.learnosity.com/build/build-aide?src=jetbrains` by default) to JetBrains AI Assistant and Junie. It
+(`https://mcp.learnosity.com/build/build-aide?src=jetbrains&iid=<install id>` by default) to JetBrains AI Assistant and Junie. It
 bundles no server code. The Marketplace listing, legal notice included, is the `<description>` in
 `src/main/resources/META-INF/plugin.xml`.
 
@@ -24,6 +24,16 @@ shows a notification explaining how to add the server by hand.
 The paths are under the user's home directory (`%USERPROFILE%` on Windows). Before writing, the plugin checks
 that the file and the nearest existing directory above it are writable, and reports a failure like any other
 unwritable configuration.
+
+## Install id
+
+The plugin generates a random UUID the first time it needs the URL and keeps it in
+`~/.learnosity/build-aide/install-id`, so every JetBrains IDE the user runs shares it, as they share
+the `mcp.json` files it is written into. It therefore identifies a user-level installation, not an
+individual IDE: IntelliJ IDEA and WebStorm on one account count as one. It is sent as `iid`, so
+Learnosity can count active installs. The first IDE to create the file wins and it is never overwritten.
+If the file cannot be read or written, or does not hold a UUID, the URL carries no `iid`.
+
 ## Region
 
 **Settings | Tools | Learnosity Build Aide** has a Region option: US (the default,

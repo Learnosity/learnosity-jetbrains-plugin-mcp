@@ -10,7 +10,8 @@ enum class Region(val label: String, val origin: String) {
     EUROPE("Europe", "https://mcp-eu.learnosity.com"),
     AUSTRALIA("Australia", "https://mcp-au.learnosity.com");
 
-    val serverUrl get() = "$origin$MCP_PATH?src=$CLIENT_SOURCE"
+    fun serverUrl(installId: String?) =
+        "$origin$MCP_PATH?src=$CLIENT_SOURCE" + if (installId == null) "" else "&iid=$installId"
 
     companion object {
         fun of(name: String?): Region = entries.firstOrNull { it.name == name } ?: US
@@ -24,4 +25,7 @@ object RegionSettings {
     var region: Region
         get() = Region.of(properties.getValue(REGION_KEY))
         set(value) = properties.setValue(REGION_KEY, value.name, Region.US.name)
+
+    /** The chosen region's URL for this install. */
+    val serverUrl get() = region.serverUrl(InstallId.default.value())
 }
