@@ -86,6 +86,8 @@ plugin is licensed under the
 <ul>
   <li>The server URL carries <code>src=jetbrains</code>, so Learnosity can see which client uses Build Aide.
     Entries the plugin added earlier are updated to the new URL.</li>
+  <li>The server URL also carries <code>iid</code>, a random UUID generated once per user and shared by
+    all your JetBrains IDEs, so Learnosity can count active installs.</li>
 </ul>
 <h3>1.1.0</h3>
 <ul>

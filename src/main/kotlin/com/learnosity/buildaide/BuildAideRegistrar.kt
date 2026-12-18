@@ -40,7 +40,7 @@ class BuildAideRegistrar {
     /** Points each client's entry at the chosen region, but only while it still points at a Build Aide URL. */
     @Synchronized
     fun updateServerUrls() {
-        val url = RegionSettings.region.serverUrl
+        val url = RegionSettings.serverUrl
         McpClient.entries.filter { properties.getValue(it.stateKey) == ADDED }.forEach { client ->
             try {
                 client.mcpJson.updateRemoteServerUrl(SERVER_NAME, url, ::isServerUrl)
@@ -59,7 +59,7 @@ class BuildAideRegistrar {
 
     private fun register(project: Project, client: McpClient): Boolean {
         val added = try {
-            client.mcpJson.addRemoteServer(SERVER_NAME, RegionSettings.region.serverUrl)
+            client.mcpJson.addRemoteServer(SERVER_NAME, RegionSettings.serverUrl)
         } catch (e: InvalidMcpJsonException) {
             reportFailure(project, client, e.message.orEmpty())
             return false
@@ -90,7 +90,7 @@ class BuildAideRegistrar {
         thisLogger().warn(reason)
         createNotification(
             "${StringUtil.escapeXmlEntities(reason)}. Add the server in ${client.settingsPath} " +
-                "with the URL ${RegionSettings.region.serverUrl}.",
+                "with the URL ${RegionSettings.serverUrl}.",
             NotificationType.WARNING,
         ).notify(project)
     }
